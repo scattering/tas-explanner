@@ -1,8 +1,8 @@
 [project]
 license = {file = "LICENSE"}
-name = "tas-psd-planner"
+name = "tas-explanner"
 version = "0.1.0"
-description = "Python planning boundary for TAS PSD experiment planner algorithms."
+description = "Python planning boundary for the ExPlanner TAS experiment-planning algorithms."
 requires-python = ">=3.9"
 dependencies = ["tas-copilot-contracts"]
 
@@ -10,7 +10,7 @@ dependencies = ["tas-copilot-contracts"]
 test = ["pytest>=8"]
 
 [project.entry-points."tas_copilot.tools"]
-tas_psd_planner = "tas_psd_planner.copilot_plugin"
+tas_explanner = "tas_explanner.copilot_plugin"
 
 [build-system]
 requires = ["setuptools>=68"]

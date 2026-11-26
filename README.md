@@ -1,4 +1,9 @@
-# TAS PSD Planner
+# TAS ExPlanner
+
+Renamed on 26 Nov 2026 from `tas-psd-planner` (GitHub `scattering/psdplanner`; package `tas_psd_planner`, tool namespace
+`tas.psd_planner`). PSDplanner is now the name of the PSD scan-planning page of TAS Co-pilot; this repository is the
+Python port of ExPlanner and is named after it: package `tas_explanner`, tool namespace `tas.explanner`. The release of
+12 Nov 2026 under the old names is commit `b84986c`.
 
 Python planning boundary for selected PSD/experiment-planning algorithms from Leland ExPlanner and related TAS PSD MATLAB archives.
 
@@ -40,7 +45,7 @@ reference fixtures are added.
 
 ## Plugin
 
-- namespace: `tas.psd_planner`
+- namespace: `tas.explanner`
 - tools: `summarize_facility`, `check_accessibility`
 - permission: `planning_only`
 

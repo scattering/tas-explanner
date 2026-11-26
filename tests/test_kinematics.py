@@ -4,8 +4,8 @@ import pytest
 
 from tas_copilot_contracts import ToolCall, ToolResultStatus
 
-from tas_psd_planner.copilot_plugin import run_tool
-from tas_psd_planner.kinematics import (
+from tas_explanner.copilot_plugin import run_tool
+from tas_explanner.kinematics import (
     accessible_qe_boundary,
     analyzer_check,
     bragg_energy_floor,
@@ -148,7 +148,7 @@ def test_check_accessibility_requires_lattice_for_rlu_points():
 def test_plugin_runs_check_accessibility():
     result = run_tool(
         ToolCall(
-            tool_namespace="tas.psd_planner",
+            tool_namespace="tas.explanner",
             tool_name="check_accessibility",
             arguments={
                 "ef_mev": 14.7,

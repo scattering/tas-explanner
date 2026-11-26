@@ -13,26 +13,26 @@ def get_tool_specs():
     return [
         ToolSpec(
             name="summarize_facility",
-            namespace="tas.psd_planner",
+            namespace="tas.explanner",
             version="0.1.0",
-            description="Summarize TAS PSD planner facility definitions from ported ExPlanner source text.",
+            description="Summarize facility definitions from ported ExPlanner source text.",
             input_schema={"type": "object", "required": ["facility_text"], "properties": {"facility_text": {"type": "string"}, "source_uri": {"type": "string"}}},
             output_schema={"type": "object"},
             side_effect_level=SideEffectLevel.planning,
             availability=Availability.available,
             implementation_type=ImplementationType.python_entrypoint,
-            required_dependencies=["tas-psd-planner"],
+            required_dependencies=["tas-explanner"],
             preconditions=["Facility definition text is supplied from a trusted local archive extraction step."],
             postconditions=["No files, hardware, or instrument state are modified."],
             provenance_policy="Record source archive path, facility definition source, and port status.",
             permissions_required=[PermissionLevel.planning_only],
             enabled_by_default=True,
-            owner_repo="https://github.com/scattering/psdplanner",
+            owner_repo="https://github.com/scattering/tas-explanner",
             maintainer="William Ratcliff",
         ),
         ToolSpec(
             name="check_accessibility",
-            namespace="tas.psd_planner",
+            namespace="tas.explanner",
             version="0.1.0",
             description=(
                 "Kinematic accessibility check ported from Leland ExPlanner: reachable energy-transfer window, "
@@ -69,7 +69,7 @@ def get_tool_specs():
             side_effect_level=SideEffectLevel.planning,
             availability=Availability.available,
             implementation_type=ImplementationType.python_entrypoint,
-            required_dependencies=["tas-psd-planner"],
+            required_dependencies=["tas-explanner"],
             preconditions=[
                 "Facility Ei/A4 limit tables are supplied explicitly (e.g. from the ExPlanner facility JSON).",
                 "The Ei limit table is given in the PG(002) basis as in the ExPlanner facility files.",
@@ -81,7 +81,7 @@ def get_tool_specs():
             ),
             permissions_required=[PermissionLevel.planning_only],
             enabled_by_default=True,
-            owner_repo="https://github.com/scattering/psdplanner",
+            owner_repo="https://github.com/scattering/tas-explanner",
             maintainer="William Ratcliff",
         ),
     ]
@@ -91,14 +91,14 @@ def run_tool(call):
     from tas_copilot_contracts import ProvenanceRecord, ToolError, ToolResult, ToolResultStatus
 
     handlers = {
-        ("tas.psd_planner", "summarize_facility"): _run_summarize_facility,
-        ("tas.psd_planner", "check_accessibility"): _run_check_accessibility,
+        ("tas.explanner", "summarize_facility"): _run_summarize_facility,
+        ("tas.explanner", "check_accessibility"): _run_check_accessibility,
     }
     handler = handlers.get((call.tool_namespace, call.tool_name))
     if handler is None:
         return ToolResult(
             status=ToolResultStatus.validation_failed,
-            errors=[ToolError(code="unknown_tool", message=f"Unknown PSD planner tool {call.tool_namespace}.{call.tool_name}")],
+            errors=[ToolError(code="unknown_tool", message=f"Unknown ExPlanner tool {call.tool_namespace}.{call.tool_name}")],
             tool_name=call.tool_name,
             tool_namespace=call.tool_namespace,
             tool_version="0.1.0",
@@ -127,7 +127,7 @@ def _run_summarize_facility(call):
         output={"facility_summary": summary, "safety_note": "Planning/simulation only; not approved instrument operation."},
         provenance=[ProvenanceRecord(source_type="source_archive", source_id=source_uri, method="explanner_facility_summary")],
         tool_name="summarize_facility",
-        tool_namespace="tas.psd_planner",
+        tool_namespace="tas.explanner",
         tool_version="0.1.0",
     )
 
@@ -161,6 +161,6 @@ def _run_check_accessibility(call):
             )
         ],
         tool_name="check_accessibility",
-        tool_namespace="tas.psd_planner",
+        tool_namespace="tas.explanner",
         tool_version="0.1.0",
     )

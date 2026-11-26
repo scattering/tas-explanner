@@ -1,4 +1,4 @@
-"""TAS PSD planner Python port boundary."""
+"""Python port boundary for the ExPlanner TAS experiment-planning code."""
 
 from .facility import summarize_facility_text
 
